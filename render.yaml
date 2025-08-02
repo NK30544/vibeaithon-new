@@ -1,0 +1,25 @@
+services:
+  # Web Service (Backend + Frontend)
+  - type: web
+    name: vibeaithon-app
+    env: node
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: vibeaithon-db
+          property: connectionString
+      - key: SENDGRID_API_KEY
+        sync: false
+    disk:
+      name: app-data
+      mountPath: /app/data
+
+databases:
+  # PostgreSQL Database
+  - name: vibeaithon-db
+    databaseName: vibeaithon
+    user: vibeaithon_user
